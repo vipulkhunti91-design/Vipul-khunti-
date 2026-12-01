@@ -77,6 +77,9 @@ export function Home() {
         theme="dark"
         label="Introduction"
         size="hero"
+        fireflies={{ count: 16, peak: 0.7 }}
+        spotlight
+        beam
       >
         <div className="max-w-[44rem]">
             <p className="rise badge-interactive inline-flex min-h-9 items-center gap-2.5 rounded-full border border-line px-4 text-sm bg-surface/50 backdrop-blur-sm cursor-default">
@@ -107,10 +110,17 @@ export function Home() {
             <p className="hero-intro mt-6 max-w-prose text-lg text-muted leading-relaxed">
               {site.intro}
             </p>
-            <div className="hero-cta mt-10 flex flex-wrap gap-3">
+            <div className="hero-cta mt-10 flex flex-wrap items-center gap-5">
               <ButtonLink to="/#about" className="transition-all duration-200 hover:shadow-[0_0_22px_rgba(243,200,121,0.35)] hover:-translate-y-0.5">
                 Get to Know Me
               </ButtonLink>
+              <a
+                href="#work"
+                className="inline-flex min-h-11 items-center gap-2.5 text-xs font-medium uppercase tracking-[0.18em] text-muted transition-colors hover:text-accent-text"
+              >
+                <span aria-hidden className="scroll-line block h-5 w-px bg-line" />
+                <span>Scroll to work</span>
+              </a>
             </div>
         </div>
       </Section>
@@ -281,6 +291,7 @@ export function Home() {
               Have an interesting idea, project, or opportunity? I&apos;d love to connect, exchange ideas, and learn something new.
             </p>
 
+            {/* Tier 1: Direct Contact Actions */}
             <div className="mt-8 flex flex-wrap items-center gap-3">
               {/* 1. WhatsApp Button */}
               <ButtonLink
@@ -301,12 +312,12 @@ export function Home() {
                 <span>WhatsApp</span>
               </ButtonLink>
 
-              {/* 2. Email Address Buttons */}
+              {/* 2. Send Email Button */}
               <ButtonLink
                 href={`mailto:${site.email}`}
-                variant="secondary"
+                variant="specular"
                 arrow={false}
-                className="gap-2.5 transition-all duration-300 hover:shadow-[0_0_18px_rgba(243,200,121,0.2)] hover:-translate-y-0.5"
+                className="gap-2.5"
               >
                 <svg
                   aria-hidden="true"
@@ -324,11 +335,12 @@ export function Home() {
                 <span>Send Email</span>
               </ButtonLink>
 
+              {/* 3. Copy Email Button */}
               <ButtonLink
                 onClick={() => handleCopyEmail(site.email!)}
                 variant="specular"
                 arrow={false}
-                className={`group/copy gap-2.5 transition-all duration-300 hover:shadow-[0_0_24px_rgba(243,200,121,0.3)] hover:-translate-y-1 active:scale-95 ${copied ? 'btn-success-state' : ''}`}
+                className={`group/copy gap-2.5 active:scale-95 ${copied ? 'btn-success-state' : ''}`}
               >
                 {copied ? (
                   <>
@@ -365,34 +377,38 @@ export function Home() {
                   </>
                 )}
               </ButtonLink>
+            </div>
 
-              {/* 3. LinkedIn Profile Button */}
-              <ButtonLink
+            {/* Tier 2: Social Profiles */}
+            <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-line/60 pt-5">
+              <span className="text-xs font-semibold uppercase tracking-wider text-muted mr-1">
+                Socials
+              </span>
+
+              <a
                 href="https://www.linkedin.com/in/vipul-khunti-2464313a3/"
                 target="_blank"
                 rel="noopener noreferrer"
-                variant="secondary"
-                arrow={false}
-                className="gap-2.5 transition-all duration-300 hover:shadow-[0_0_18px_rgba(243,200,121,0.2)] hover:-translate-y-0.5"
+                className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-surface/60 px-4 py-2 text-sm font-medium text-fg/90 backdrop-blur-sm transition-all duration-200 hover:border-accent/55 hover:bg-surface hover:text-accent-text hover:-translate-y-0.5 hover:shadow-[0_6px_18px_rgba(243,200,121,0.14)]"
               >
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 24 24"
-                  className="size-4 shrink-0 fill-current"
+                  className="size-4 shrink-0 fill-current text-muted transition-colors group-hover:text-accent-text"
                 >
                   <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
                 </svg>
                 <span>LinkedIn</span>
-              </ButtonLink>
+                <span aria-hidden className="text-xs text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-text">
+                  ↗
+                </span>
+              </a>
 
-              {/* 4. Instagram Profile Button */}
-              <ButtonLink
+              <a
                 href="https://www.instagram.com/mr__vipul__khunti/"
                 target="_blank"
                 rel="noopener noreferrer"
-                variant="secondary"
-                arrow={false}
-                className="gap-2.5 transition-all duration-300 hover:shadow-[0_0_18px_rgba(243,200,121,0.2)] hover:-translate-y-0.5"
+                className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-surface/60 px-4 py-2 text-sm font-medium text-fg/90 backdrop-blur-sm transition-all duration-200 hover:border-accent/55 hover:bg-surface hover:text-accent-text hover:-translate-y-0.5 hover:shadow-[0_6px_18px_rgba(243,200,121,0.14)]"
               >
                 <svg
                   aria-hidden="true"
@@ -402,14 +418,17 @@ export function Home() {
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="size-4 shrink-0"
+                  className="size-4 shrink-0 text-muted transition-colors group-hover:text-accent-text"
                 >
                   <rect width="18" height="18" x="3" y="3" rx="5" />
                   <circle cx="12" cy="12" r="4" />
                   <circle cx="17.5" cy="6.5" r="0.75" fill="currentColor" stroke="none" />
                 </svg>
                 <span>Instagram</span>
-              </ButtonLink>
+                <span aria-hidden className="text-xs text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-text">
+                  ↗
+                </span>
+              </a>
             </div>
           </div>
 

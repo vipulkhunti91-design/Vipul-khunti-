@@ -123,7 +123,7 @@ const projectRecords: Project[] = [
 ]
 
 const projectBySlug = new Map(projectRecords.map((project) => [project.slug, project]))
-const projectOrder = ['parkora', 'sanjivni', 'indu-cafe', 'red-bus-kids', 'phtopy'] as const
+const projectOrder = ['phtopy', 'parkora', 'red-bus-kids', 'indu-cafe', 'sanjivni'] as const
 
 // A single order drives the homepage, project navigation and every case-study lookup.
 export const projects: Project[] = projectOrder.map((slug) => {

@@ -81,7 +81,7 @@ export function ButtonLink({
 
   const content = (
     <>
-      <span>{children}</span>
+      {children}
       {showArrow && (
         <span aria-hidden className="btn-arrow text-xs">
           ↗
