@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { FireflyCharacter } from './FireflyCharacter'
+import { SparklesIcon, XIcon } from './Icons'
 
 const IDLE_MS = 3200 // Lingers then gently settles
 const MAX_PARTICLES = 24
@@ -503,15 +504,16 @@ export function FireflyCursor() {
         </div>
       </div>
 
-      {/* Accessible Easter Egg Trigger for Firefly Companion */}
+      {/* Accessible Easter Egg Trigger for Firefly Companion (excluded from primary Tab order) */}
       <button
         type="button"
+        tabIndex={-1}
+        aria-hidden="true"
         onClick={handleFireflyActivation}
-        aria-label="Interact with the firefly companion"
-        className="fixed bottom-3 left-3 z-50 size-8 rounded-full opacity-0 hover:opacity-100 focus:opacity-100 focus:outline-none focus:ring-2 focus:ring-focus bg-surface/30 text-[10px] text-muted grid place-items-center transition-opacity"
+        className="firefly-cursor fixed bottom-3 left-3 z-50 size-8 rounded-full opacity-0 hover:opacity-100 bg-surface/30 text-muted grid place-items-center transition-opacity"
         title="Interact with the firefly companion (5 clicks reveals a spark)"
       >
-        ✨
+        <SparklesIcon className="size-3.5" />
       </button>
 
       {/* Easter Egg Spark Toast */}
@@ -521,10 +523,10 @@ export function FireflyCursor() {
           aria-live="polite"
           className="fixed bottom-8 right-8 z-50 flex items-center gap-3 rounded-2xl border border-accent/60 bg-surface/95 px-5 py-3.5 text-sm text-fg shadow-2xl backdrop-blur-md animate-fade-in"
         >
-          <span className="text-xl">✨</span>
+          <SparklesIcon className="size-5 shrink-0 text-accent-text" />
           <div>
             <p className="font-serif text-base font-normal text-accent-text">
-              You found a little spark of creativity! ✨
+              You found a little spark of creativity!
             </p>
             <p className="text-xs text-muted">A subtle companion to guide your exploration.</p>
           </div>
@@ -532,9 +534,9 @@ export function FireflyCursor() {
             type="button"
             onClick={() => setEasterEggToast(false)}
             aria-label="Dismiss message"
-            className="ml-2 text-xs text-muted hover:text-fg p-1 rounded"
+            className="ml-2 text-muted hover:text-fg p-1 rounded"
           >
-            ✕
+            <XIcon className="size-3.5" />
           </button>
         </aside>
       )}

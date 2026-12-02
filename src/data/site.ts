@@ -69,14 +69,13 @@ export const site: {
   headline: "Hi, I'm Vipul Khunti.",
   headlineAccent: '',
   intro:
-    "I'm a UI/UX Design student passionate about creating simple, thoughtful, and user-friendly digital experiences. I enjoy understanding user problems, exploring creative ideas, and turning them into meaningful design solutions.",
+    "I'm an M.Des UI/UX Design student in Ahmedabad designing clear, practical mobile apps—from campus print queues and student dining to urban parking and rural medicine access.",
   story:
-    "I'm a UI/UX design student with a background in Computer Applications and a growing interest in creating meaningful digital experiences. My interest in design started during my BCA, when I discovered that I enjoyed working on layouts, visual elements, and understanding how people interact with digital products. Originally from Porbandar, Gujarat, I moved to Ahmedabad to pursue my Master's in Design at Indus University.",
+    "I'm an M.Des UI/UX Design student at Indus University, Ahmedabad, with a BCA background from Porbandar, Gujarat. Working on layouts and product interfaces during my BCA led me to focus on user research, wireframing, prototyping, and usability testing.",
   aboutParagraphs: [
-    "I'm a UI/UX design student with a background in Computer Applications and a growing interest in creating meaningful digital experiences.",
-    "My interest in design started during my BCA, when I discovered that I enjoyed working on layouts, visual elements, and understanding how people interact with digital products. This motivated me to explore UI/UX design and turn my interest in creativity and technology into a career.",
-    "Originally from Porbandar, Gujarat, I moved to Ahmedabad to pursue my Master's in Design at Indus University. I'm currently learning and improving my skills through hands-on projects, exploring user research, wireframing, prototyping, and visual design.",
-    "I enjoy understanding problems, exploring ideas, and turning them into simple, useful, and thoughtful experiences. I'm always curious to learn, experiment, and grow as a designer.",
+    "I started out studying Computer Applications (BCA) in Porbandar, Gujarat, where working on layouts and front-end basics got me interested in how people navigate digital products.",
+    "To focus on human-centered design, I moved to Ahmedabad to pursue a Master of Design (M.Des) in UI/UX Design at Indus University.",
+    "Across my projects, I work through primary user surveys, interviews, personas, information architecture, wireframes, and high-fidelity prototypes in Figma—testing early layouts with real users to catch friction.",
   ],
   journey: {
     origin: 'BCA (Bachelor of Computer Applications) background from Porbandar, Gujarat, providing a solid computational foundation.',

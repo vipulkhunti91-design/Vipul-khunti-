@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vipulkhunti.design/sitemap.xml
+Sitemap: https://ui-ux-designer-vipul-khunti-portfol.vercel.app/sitemap.xml

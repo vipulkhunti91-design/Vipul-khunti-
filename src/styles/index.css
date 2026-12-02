@@ -149,8 +149,7 @@
 @keyframes reveal {
   from {
     opacity: 0;
-    transform: translateY(1.5rem);
-    filter: blur(4px);
+    transform: translateY(1.25rem);
   }
 }
 
@@ -317,6 +316,7 @@
   opacity: 0 !important;
   visibility: hidden !important;
   pointer-events: none !important;
+  animation: none !important;
 }
 
 /* Theme property transitions on sections and containers */
@@ -365,7 +365,6 @@ footer[data-theme] {
   from {
     opacity: 0;
     transform: translateY(0.35em);
-    filter: blur(6px);
   }
 }
 
@@ -526,19 +525,11 @@ footer[data-theme] {
 
 .case-screen-card .group\/shot {
   background: color-mix(in srgb, var(--surface) 82%, var(--bg));
-  transition: transform 260ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 260ms ease, border-color 260ms ease;
+  transition: border-color 200ms ease;
 }
 
 .case-screen-card img {
   object-fit: contain;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .case-screen-card:hover .group\/shot {
-    transform: translateY(-0.35rem);
-    border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
-    box-shadow: 0 14px 30px rgb(0 0 0 / 0.35);
-  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -816,6 +807,28 @@ footer[data-theme] {
 }
 
 /* -------------------------------------------------------------------------- */
+/* Subtle Border Hover Glow Effect                                            */
+/* -------------------------------------------------------------------------- */
+.border-glow {
+  transition:
+    border-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  @media (prefers-reduced-motion: no-preference) {
+    .border-glow:hover:not(:has(.border-glow:hover)) {
+      border-color: color-mix(in srgb, var(--accent) 68%, transparent);
+      box-shadow:
+        0 0 0 1px color-mix(in srgb, var(--accent) 20%, transparent),
+        0 0 12px -1px color-mix(in srgb, var(--accent) 26%, transparent),
+        0 0 32px -2px color-mix(in srgb, var(--accent) 18%, transparent),
+        inset 0 0 12px -4px color-mix(in srgb, var(--accent) 14%, transparent);
+    }
+  }
+}
+
+/* -------------------------------------------------------------------------- */
 /* Specular Button (Glass with cursor-following reflection)                  */
 /* -------------------------------------------------------------------------- */
 .btn-specular {
@@ -928,7 +941,7 @@ footer[data-theme] {
   left: 0;
   display: inline-block;
   transform: translateY(100%);
-  color: #F3C879;
+  color: var(--accent-text);
   transition: transform 260ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
@@ -943,7 +956,7 @@ footer[data-theme] {
 }
 
 .nav-reveal-link.is-active .nav-reveal-base {
-  color: #F3C879;
+  color: var(--accent-text);
   font-weight: 500;
 }
 
@@ -958,6 +971,6 @@ footer[data-theme] {
   .nav-reveal-link:hover .nav-reveal-base,
   .nav-reveal-link:focus-visible .nav-reveal-base {
     transform: none !important;
-    color: #F3C879;
+    color: var(--accent-text);
   }
 }

@@ -257,22 +257,27 @@ export const phtopy: CaseStudyData = {
     },
     {
       id: 'final-ui',
-      title: 'Final UI',
+      title: 'Final UI & design decisions',
       blocks: [
         {
           type: 'p',
-          text: 'High-fidelity dark mode UI screens incorporating Butter Gold accents, structured cards, live pickup token tracking, and comprehensive print management.',
+          text: 'The refined interface uses a dark surface (#0A0A0A) with Butter Gold (#F4D779) reserved for primary actions and active order tokens. Key decisions: placing the live pickup token and shop status directly on Home so students do not have to ask at the counter, separating print preferences into a dedicated Settings tab, and keeping cost estimates visible before payment.',
         },
         {
           type: 'screens',
-          label: 'Screen UI',
+          label: 'Final UI screens',
           items: [
             { src: '/projects/phtopy/final-01-home.jpg', alt: 'Final UI: Home screen with live token, file upload and print shop status' },
             { src: '/projects/phtopy/final-02-alerts.jpg', alt: 'Final UI: Notifications with payment confirmation, order queue and pickup alerts' },
             { src: '/projects/phtopy/final-03-history.jpg', alt: 'Final UI: Order history with live order tracking and token summary' },
             { src: '/projects/phtopy/final-04-settings.jpg', alt: 'Final UI: Shop & settings with default print preferences and profile' },
           ],
-          captions: ['Home Screen', 'Notifications & Alerts', 'Order History', 'Shop & Settings'],
+          captions: [
+            'Home — Live pickup token & primary print CTA above the fold',
+            'Alerts — Separate queue, payment, and ready-for-pickup updates',
+            'History — Active token status and past print receipts in one list',
+            'Settings — Saved print defaults to speed up repeat orders',
+          ],
         },
         {
           type: 'links',
@@ -285,19 +290,40 @@ export const phtopy: CaseStudyData = {
     },
     {
       id: 'testing',
-      title: 'Usability testing',
+      title: 'Usability testing & improvements',
       blocks: [
-        { type: 'p', text: 'I tested the first version with 5 students using usability testing. Their feedback shaped what to improve next.' },
+        {
+          type: 'p',
+          text: 'I tested the earlier version (phtopy.vercel.app) with 5 students. Below are the six issues they ran into and how each one was addressed in the updated Final UI and prototype:',
+        },
         {
           type: 'cards',
-          title: 'Key findings',
+          title: 'Problems found → Design improvements',
           items: [
-            { title: 'UI design', text: 'The interface looked too plain and needed a more attractive, engaging design.' },
-            { title: 'Colour scheme', text: 'The colours did not feel suitable. Students suggested a more balanced combination.' },
-            { title: 'Home screen layout', text: 'Too many options made it hard to know where to start.' },
-            { title: 'Navigation', text: 'Options were not clearly organised, which made navigation confusing.' },
-            { title: 'Order token placement', text: 'The token was not well positioned and needed better presentation.' },
-            { title: 'Visual hierarchy', text: 'Important information and actions did not stand out, so the next step was unclear.' },
+            {
+              title: '1. Plain, low-contrast UI → Focused visual contrast',
+              text: 'Problem: The early UI felt too plain. Improvement: Switched to high-contrast dark surfaces (#0A0A0A / #171717) with clear card borders and spacing.',
+            },
+            {
+              title: '2. Unbalanced colours → Purposeful accent rule',
+              text: 'Problem: Colours felt unbalanced across screens. Improvement: Restricted Butter Gold (#F4D779) to primary buttons, active tabs, and selected print options.',
+            },
+            {
+              title: '3. Crowded home layout → Single primary entry point',
+              text: 'Problem: Too many options made it unclear where to start. Improvement: Simplified Home around one primary upload/print action and current shop status.',
+            },
+            {
+              title: '4. Confusing navigation → Four clear sections',
+              text: 'Problem: Options were hard to find. Improvement: Organised navigation into four distinct destinations: Home, Alerts, History, and Settings.',
+            },
+            {
+              title: '5. Hidden order token → Prominent token card',
+              text: 'Problem: The pickup token was poorly placed. Improvement: Surfaced the active pickup token and "now serving" status directly on Home and History.',
+            },
+            {
+              title: '6. Weak hierarchy → Clearer action grouping',
+              text: 'Problem: Next steps did not stand out. Improvement: Separated cost estimates, status badges, and primary CTAs using stronger type scale and card grouping.',
+            },
           ],
         },
       ],

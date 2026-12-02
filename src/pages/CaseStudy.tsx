@@ -1,17 +1,26 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { ButtonLink } from '../components/ButtonLink'
 import { CaseStudyBlocks } from '../components/CaseStudyBlocks'
+import { ArrowLeftIcon, ArrowRightIcon } from '../components/Icons'
 import { Section } from '../components/Section'
 import { Tag } from '../components/Tag'
 import { getNextProject, getProject } from '../data/projects'
 import { NotFound } from './NotFound'
+
+const formatDuration = (seconds: number) => {
+  if (!Number.isFinite(seconds) || seconds <= 0) return null
+  const mins = Math.floor(seconds / 60)
+  const secs = Math.floor(seconds % 60)
+  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`
+}
 
 export function CaseStudy() {
   const { slug } = useParams<{ slug: string }>()
   const project = getProject(slug)
   const nextProject = getNextProject(slug)
   const titleRef = useRef<HTMLHeadingElement>(null)
+  const [videoDuration, setVideoDuration] = useState<{ slug: string; label: string } | null>(null)
 
   // Scroll to top on navigation & SplitText Scatter for Case Study Title
   useEffect(() => {
@@ -63,7 +72,7 @@ export function CaseStudy() {
         theme="dark"
         label={`${project.name} case study`}
         size="hero"
-        fireflies={{ count: 14, peak: 0.6 }}
+        fireflies={{ count: 10, peak: 0.45 }}
         spotlight
         beam
       >
@@ -74,14 +83,15 @@ export function CaseStudy() {
           arrow={false}
           className="inline-flex items-center gap-2"
         >
-          &larr; Back to Selected Projects
+          <ArrowLeftIcon className="size-3.5 shrink-0" />
+          <span>Back to Selected Projects</span>
         </ButtonLink>
 
         <div className={`mt-8 ${project.previewVideo ? 'grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(360px,0.8fr)] lg:items-end' : 'max-w-4xl'}`}>
           <div>
           <div className="flex flex-wrap items-center gap-3">
             <span className="text-xs uppercase font-semibold tracking-wider text-muted">{project.category}</span>
-            <span className="text-muted/60">•</span>
+            <span className="text-muted">•</span>
             <span className="text-xs uppercase tracking-wider text-muted">UX Case Study</span>
             {project.namePending && (
               <span className="rounded-full border border-control/50 px-2.5 py-0.5 text-xs text-muted">
@@ -110,13 +120,15 @@ export function CaseStudy() {
           </div>
 
           {project.previewVideo && (
-            <aside className="overflow-hidden rounded-2xl border border-line bg-surface/70 p-3 shadow-2xl shadow-black/30 backdrop-blur-sm">
+            <aside className="border-glow overflow-hidden rounded-2xl border border-line bg-surface/70 p-3 shadow-2xl shadow-black/30">
               <div className="mb-3 flex items-center justify-between px-1">
                 <span className="flex items-center gap-2 text-xs font-semibold text-fg">
                   <span className="size-2 rounded-full bg-accent" aria-hidden="true" />
                   Prototype walkthrough
                 </span>
-                <span className="font-mono text-[10px] tracking-wide text-muted">03:20</span>
+                {videoDuration && videoDuration.slug === slug && (
+                  <span className="font-mono text-[10px] tracking-wide text-muted">{videoDuration.label}</span>
+                )}
               </div>
               <video
                 className="aspect-video w-full rounded-xl bg-bg object-contain"
@@ -124,6 +136,10 @@ export function CaseStudy() {
                 playsInline
                 preload="metadata"
                 poster={project.cover?.src}
+                onLoadedMetadata={(e) => {
+                  const formatted = formatDuration(e.currentTarget.duration)
+                  if (formatted && slug) setVideoDuration({ slug, label: formatted })
+                }}
                 aria-label={`${project.name} prototype walkthrough video`}
               >
                 <source src={project.previewVideo} type="video/mp4" />
@@ -133,7 +149,7 @@ export function CaseStudy() {
           )}
         </div>
 
-        <div className="mt-14 grid gap-6 rounded-2xl border border-line bg-surface/50 p-6 sm:grid-cols-2 lg:grid-cols-4 backdrop-blur-sm">
+        <div className={`border-glow mt-14 grid gap-6 rounded-2xl border border-line bg-surface/50 p-6 sm:grid-cols-2 ${caseStudy.overview.timeline ? 'lg:grid-cols-5' : 'lg:grid-cols-4'}`}>
           <div>
             <p className="text-xs uppercase font-semibold tracking-wider text-muted">My Role</p>
             <p className="mt-1 font-medium">{caseStudy.overview.role}</p>
@@ -191,11 +207,13 @@ export function CaseStudy() {
 
             <div className="border-t border-line pt-12 flex flex-col sm:flex-row justify-between items-center gap-4">
               <ButtonLink to="/#work" variant="secondary" arrow={false}>
-                &larr; Back to Selected Projects
+                <ArrowLeftIcon className="size-3.5 shrink-0" />
+                <span>Back to Selected Projects</span>
               </ButtonLink>
               {nextProject && (
                 <ButtonLink to={`/work/${nextProject.slug}`} variant="primary">
-                  Next Project: {nextProject.name} &rarr;
+                  <span>Next Project: {nextProject.name}</span>
+                  <ArrowRightIcon className="size-3.5 shrink-0" />
                 </ButtonLink>
               )}
             </div>

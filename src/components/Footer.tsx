@@ -8,14 +8,11 @@ export function Footer() {
     <footer data-theme="dark" className="border-t border-line bg-bg text-fg">
       <Container className="py-12">
         <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
-          {/* Brand & Motto */}
           <div>
             <p className="font-serif text-2xl font-normal text-fg">{site.name}</p>
-            <p className="mt-1 text-sm font-medium text-muted">{site.role}</p>
-            <p className="mt-1.5 text-xs text-muted/70 italic">Designing with curiosity. Solving with creativity.</p>
+            <p className="mt-1 text-sm font-medium text-muted">M.Des UI/UX Design Student</p>
           </div>
 
-          {/* Direct Contact info (Clean & Minimal) */}
           <div className="flex flex-col gap-1.5 md:items-end text-sm">
             <span className="text-xs font-semibold uppercase tracking-wider text-muted">Get In Touch</span>
             <a
@@ -33,9 +30,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-2 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between sm:pr-20">
+        <div className="mt-10 flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between sm:pr-20">
           <p className="text-xs text-muted">© {year} {site.name}. All rights reserved.</p>
-          <span className="text-xs text-muted/60">Portfolio &bull; Ahmedabad, Gujarat</span>
+          <span className="text-xs text-muted">Ahmedabad, Gujarat</span>
         </div>
       </Container>
     </footer>

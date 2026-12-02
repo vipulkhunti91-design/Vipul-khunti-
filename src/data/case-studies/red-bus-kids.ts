@@ -186,11 +186,11 @@ export const redBusKids: CaseStudyData = {
     },
     {
       id: 'final-ui',
-      title: 'Final UI',
+      title: 'Final UI & design decisions',
       blocks: [
         {
           type: 'p',
-          text: 'Booking runs as a seven-step flow with a progress counter. Parent approval is requested before a ride is confirmed, and the live tracker keeps an SOS button within reach.',
+          text: 'Booking runs as a seven-step guided flow with a clear progress counter so children never see too many options on one screen. Key decisions: large tap targets with icons alongside short labels, a mandatory parent-approval checkpoint before payment, and a persistent SOS button during live trip tracking.',
         },
         {
           type: 'screens',

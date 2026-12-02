@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { ArrowRightIcon, ArrowUpRightIcon, CheckIcon } from './Icons'
 
 const playgroundTabs = [
   { id: 'button', label: 'Buttons' },
@@ -81,16 +82,16 @@ export function DesignPlayground() {
   }
 
   return (
-    <div className="rounded-2xl border border-line bg-surface/60 p-6 md:p-8 backdrop-blur-sm">
+    <div className="border-glow rounded-2xl border border-line bg-surface/60 p-6 md:p-8 backdrop-blur-sm">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-line pb-6">
         <div>
-          <h3
+          <h2
             ref={headingRef}
             aria-label="Design Playground & Experiments"
             className="font-serif text-h3 font-normal"
           >
             Design Playground &amp; Experiments
-          </h3>
+          </h2>
           <p className="mt-1 text-sm text-muted">
             Inspect live UI states, focus rings, tactile feedback, and micro-interactions.
           </p>
@@ -171,13 +172,13 @@ export function DesignPlayground() {
                     </>
                   ) : buttonPressed ? (
                     <>
-                      <span aria-hidden className="font-bold text-[#1F5E3C]">✓</span>
+                      <CheckIcon className="size-4 text-[#1F5E3C]" />
                       <span>Action Completed</span>
                     </>
                   ) : (
                     <>
                       <span>Explore Projects</span>
-                      <span aria-hidden>&rarr;</span>
+                      <ArrowRightIcon className="size-3.5" />
                     </>
                   )}
                 </button>
@@ -193,12 +194,12 @@ export function DesignPlayground() {
                   ) : buttonPressed ? (
                     <>
                       <span>Action Completed</span>
-                      <span aria-hidden className="btn-arrow text-xs">✓</span>
+                      <CheckIcon className="btn-arrow size-3.5" />
                     </>
                   ) : (
                     <>
                       <span>About Me</span>
-                      <span aria-hidden className="btn-arrow text-xs">&nearr;</span>
+                      <ArrowUpRightIcon className="btn-arrow size-3.5" />
                     </>
                   )}
                 </button>
@@ -313,7 +314,7 @@ export function DesignPlayground() {
                           : 'border-control'
                       }`}
                     >
-                      {isSelected ? '✓' : ''}
+                      {isSelected ? <CheckIcon className="size-3" /> : null}
                     </span>
                   </div>
                   <h4 className="mt-3 font-serif text-lg font-normal">{card.title}</h4>
@@ -341,7 +342,7 @@ export function DesignPlayground() {
                     if (inputError) setInputError(false)
                   }}
                   placeholder="Type to test input feedback states..."
-                  className={`w-full min-h-12 rounded-lg border bg-bg/80 px-4 text-sm text-fg transition-all placeholder:text-muted/60 focus:outline-none ${
+                  className={`w-full min-h-12 rounded-lg border bg-bg/80 px-4 text-sm text-fg transition-all placeholder:text-muted focus:outline-none ${
                     inputError
                       ? 'border-red-500 focus:ring-1 focus:ring-red-500'
                       : 'border-line focus:border-accent focus:ring-1 focus:ring-accent'
@@ -409,8 +410,8 @@ export function DesignPlayground() {
 
                   {mobileStep === 3 && (
                     <div className="space-y-2 text-center py-2">
-                      <div className="size-8 mx-auto rounded-full bg-accent/20 text-accent flex items-center justify-center font-bold">
-                        ✓
+                      <div className="size-8 mx-auto rounded-full bg-accent/20 text-accent flex items-center justify-center">
+                        <CheckIcon className="size-4" />
                       </div>
                       <p className="text-sm font-semibold">Dispatch En Route</p>
                       <p className="text-[11px] text-muted">Estimated arrival in 4 mins.</p>

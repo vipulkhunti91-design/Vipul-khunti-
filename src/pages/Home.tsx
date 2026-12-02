@@ -2,6 +2,7 @@ import { Fragment, Suspense, lazy, useEffect, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { BentoGrid } from '../components/BentoGrid'
 import { ButtonLink } from '../components/ButtonLink'
+import { ArrowUpRightIcon, CheckIcon } from '../components/Icons'
 import { Section } from '../components/Section'
 import { bentoSkillItems } from '../data/bentoSkills'
 import { site } from '../data/site'
@@ -77,12 +78,12 @@ export function Home() {
         theme="dark"
         label="Introduction"
         size="hero"
-        fireflies={{ count: 16, peak: 0.7 }}
+        fireflies={{ count: 12, peak: 0.45 }}
         spotlight
         beam
       >
         <div className="max-w-[44rem]">
-            <p className="rise badge-interactive inline-flex min-h-9 items-center gap-2.5 rounded-full border border-line px-4 text-sm bg-surface/50 backdrop-blur-sm cursor-default">
+            <p className="rise inline-flex min-h-9 items-center gap-2.5 rounded-full border border-line px-4 text-sm bg-surface/50">
               <span aria-hidden className="availability-dot size-2 rounded-full bg-accent" />
               {site.status}
             </p>
@@ -111,21 +112,17 @@ export function Home() {
               {site.intro}
             </p>
             <div className="hero-cta mt-10 flex flex-wrap items-center gap-5">
-              <ButtonLink to="/#about" className="transition-all duration-200 hover:shadow-[0_0_22px_rgba(243,200,121,0.35)] hover:-translate-y-0.5">
-                Get to Know Me
+              <ButtonLink to="/#work" className="transition-all duration-200 hover:shadow-[0_0_22px_rgba(243,200,121,0.35)] hover:-translate-y-0.5">
+                View Case Studies
               </ButtonLink>
-              <a
-                href="#work"
-                className="inline-flex min-h-11 items-center gap-2.5 text-xs font-medium uppercase tracking-[0.18em] text-muted transition-colors hover:text-accent-text"
-              >
-                <span aria-hidden className="scroll-line block h-5 w-px bg-line" />
-                <span>Scroll to work</span>
-              </a>
+              <ButtonLink to="/#about" variant="secondary" arrow={false}>
+                About Me
+              </ButtonLink>
             </div>
         </div>
       </Section>
 
-      {/* 2. SELECTED PROJECTS (Horizontal Storytelling Showcase) */}
+      {/* 2. SELECTED PROJECTS */}
       <Suspense
         fallback={
           <section
@@ -135,8 +132,8 @@ export function Home() {
             className="relative overflow-hidden bg-bg text-fg -mt-8 rounded-t-[2rem] md:-mt-12 md:rounded-t-[3rem] py-20 px-6 min-h-[500px] flex items-center justify-center"
           >
             <div className="text-center">
-              <span className="font-serif text-3xl font-normal text-fg">Selected Projects</span>
-              <p className="mt-2 text-sm text-muted">Loading storytelling showcase...</p>
+              <h2 className="font-serif text-3xl font-normal text-fg">Selected Projects</h2>
+              <p className="mt-2 text-sm text-muted">Loading projects...</p>
             </div>
           </section>
         }
@@ -145,10 +142,10 @@ export function Home() {
       </Suspense>
 
       {/* 3. ABOUT ME */}
-      <Section id="about" theme="dark" title="About Me" overlap fireflies={{ count: 12, peak: 0.75 }}>
+      <Section id="about" theme="dark" title="About Me" overlap fireflies={{ count: 8, peak: 0.4 }}>
         <div className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr]">
           <div className="space-y-6">
-            <h3 className="font-serif text-h3 font-normal">My Story</h3>
+            <h3 className="font-serif text-h3 font-normal">Background</h3>
             <div className="space-y-4 text-muted leading-relaxed">
               {site.aboutParagraphs ? (
                 site.aboutParagraphs.map((paragraph, idx) => (
@@ -162,18 +159,14 @@ export function Home() {
             </div>
           </div>
 
-          <div className="space-y-6 rounded-2xl border border-line bg-surface/50 p-6 md:p-8 backdrop-blur-sm self-start shadow-sm">
-            {/* Design Interests */}
+          <div className="border-glow space-y-6 rounded-2xl border border-line bg-surface/50 p-6 md:p-8 self-start">
             <div>
-              <div className="flex items-center justify-between">
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-muted">Design Interests</h4>
-                <span className="text-[11px] font-mono text-muted/70">Focus Areas</span>
-              </div>
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-muted">Design Focus</h3>
               <div className="mt-3.5 flex flex-wrap gap-2">
                 {site.interests.map((interest) => (
                   <span
                     key={interest}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-line/80 bg-surface/80 px-3 py-1 text-xs font-medium text-fg/90 transition-all duration-200 hover:border-accent/60 hover:bg-accent/10 hover:text-accent hover:scale-105 cursor-default shadow-xs"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-line/80 bg-surface/80 px-3 py-1 text-xs font-medium text-fg/90"
                   >
                     <span aria-hidden className="size-1 rounded-full bg-accent" />
                     {interest}
@@ -182,63 +175,48 @@ export function Home() {
               </div>
             </div>
 
-            {/* Availability & Location */}
             <div className="border-t border-line/70 pt-6">
-              <div className="flex items-center justify-between">
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-muted">Availability</h4>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-accent/10 px-2.5 py-0.5 text-[11px] font-medium text-accent-text border border-accent/25">
-                  <span className="size-1.5 rounded-full bg-accent animate-pulse" />
-                  Actively Looking
-                </span>
-              </div>
-
-              <p className="mt-3 text-sm text-fg/90 leading-relaxed">
-                Open to UI/UX internship opportunities.
-              </p>
-
-              <div className="mt-4 space-y-2.5 text-xs text-muted">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-muted">Location &amp; Study</h3>
+              <div className="mt-3.5 space-y-2.5 text-sm text-muted">
                 <div className="flex items-center gap-2.5">
-                  <svg className="size-4 text-accent shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg aria-hidden="true" className="size-4 text-accent shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
                     <circle cx="12" cy="10" r="3"/>
                   </svg>
-                  <span>Based in <strong className="text-fg font-medium">Ahmedabad, Gujarat</strong> (Open to Remote & In-Office)</span>
+                  <span>Based in <strong className="text-fg font-medium">Ahmedabad, Gujarat</strong> (Remote &amp; In-Office)</span>
                 </div>
                 <div className="flex items-center gap-2.5">
-                  <svg className="size-4 text-accent shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg aria-hidden="true" className="size-4 text-accent shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
                     <path d="M6 12v5c3 3 9 3 12 0v-5"/>
                   </svg>
-                  <span>Pursuing <strong className="text-fg font-medium">M.Des in UI/UX Design</strong> at Indus University</span>
+                  <span><strong className="text-fg font-medium">M.Des in UI/UX Design</strong> at Indus University</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* My Education */}
+        {/* Education */}
         <div className="mt-16 border-t border-line pt-12">
-          <div className="flex items-baseline justify-between mb-8">
-            <h3 className="font-serif text-h3 font-normal text-fg" id="education">
-              My Education
-            </h3>
-            <span className="text-xs uppercase tracking-wider text-muted">Academic Journey</span>
-          </div>
+          <h3 className="font-serif text-h3 font-normal text-fg mb-8" id="education">
+            Education
+          </h3>
 
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {site.educationHistory?.map((edu) => (
               <div
                 key={edu.number}
-                className="group relative flex flex-col justify-between rounded-xl border border-line bg-surface/50 p-6 backdrop-blur-sm transition-all duration-300 hover:border-accent/60 hover:bg-surface/90 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[0_12px_28px_rgba(243,200,121,0.12)] cursor-default"
+                className="border-glow flex flex-col justify-between rounded-xl border border-line bg-surface/50 p-6"
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="font-serif text-2xl text-muted font-normal group-hover:text-accent group-hover:scale-110 transition-all duration-300">
+                    <span className="font-mono text-xs text-muted">
                       {edu.number}
                     </span>
-                    <span className="text-xs font-mono text-muted/80">{edu.period}</span>
+                    <span className="text-xs font-mono text-muted">{edu.period}</span>
                   </div>
-                  <h4 className="mt-4 text-base font-semibold text-fg group-hover:text-accent transition-colors duration-200">
+                  <h4 className="mt-4 text-base font-semibold text-fg">
                     {edu.degree}
                   </h4>
                   {edu.focus && (
@@ -250,8 +228,8 @@ export function Home() {
                     {edu.institution}
                   </p>
                 </div>
-                <div className="mt-6 border-t border-line/60 pt-3">
-                  <p className="text-xs text-muted/70">
+                <div className="mt-5 border-t border-line/60 pt-3">
+                  <p className="text-xs text-muted">
                     {edu.location}
                   </p>
                 </div>
@@ -261,34 +239,34 @@ export function Home() {
         </div>
       </Section>
 
-      {/* 4. SKILLS (Kokonut UI Bento Grid) */}
+      {/* 4. SKILLS */}
       <Section
         id="skills"
         theme="dark"
         title="Skills"
         overlap
-        fireflies={{ count: 14, peak: 0.75 }}
+        fireflies={{ count: 8, peak: 0.4 }}
         spotlight
       >
         <BentoGrid items={bentoSkillItems} />
       </Section>
 
-      {/* 6. CONTACT & FOOTER */}
+      {/* 6. CONTACT */}
       <Section
         id="contact"
         theme="dark"
         title="Let's Connect"
         overlap
-        fireflies={{ count: 18, peak: 0.95 }}
+        fireflies={{ count: 10, peak: 0.45 }}
         spotlight
       >
         <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
           <div>
             <h3 className="font-serif text-h2 font-normal">
-              Let&apos;s Create Something Meaningful.
+              Let&apos;s Work Together.
             </h3>
             <p className="mt-4 max-w-prose text-lg text-muted leading-relaxed">
-              Have an interesting idea, project, or opportunity? I&apos;d love to connect, exchange ideas, and learn something new.
+              Looking for a UI/UX design intern or want to discuss a project? Reach out directly via WhatsApp or email.
             </p>
 
             {/* Tier 1: Direct Contact Actions */}
@@ -399,9 +377,7 @@ export function Home() {
                   <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
                 </svg>
                 <span>LinkedIn</span>
-                <span aria-hidden className="text-xs text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-text">
-                  ↗
-                </span>
+                <ArrowUpRightIcon className="size-3.5 text-muted transition-colors group-hover:text-accent-text" />
               </a>
 
               <a
@@ -425,27 +401,29 @@ export function Home() {
                   <circle cx="17.5" cy="6.5" r="0.75" fill="currentColor" stroke="none" />
                 </svg>
                 <span>Instagram</span>
-                <span aria-hidden className="text-xs text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-text">
-                  ↗
-                </span>
+                <ArrowUpRightIcon className="size-3.5 text-muted transition-colors group-hover:text-accent-text" />
               </a>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-line bg-surface/50 p-6 md:p-8 backdrop-blur-sm">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-muted">What I Bring</h4>
+          <div className="border-glow rounded-2xl border border-line bg-surface/50 p-6 md:p-8">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-muted">How I Work</h3>
             <ul className="mt-4 space-y-3 text-sm text-muted">
-              <li className="flex items-start gap-2">
-                <span className="text-accent" aria-hidden>✓</span> End-to-end design from research to high-fidelity UI
+              <li className="flex items-start gap-2.5">
+                <CheckIcon className="mt-0.5 size-4 shrink-0 text-accent-text" />
+                <span>Primary user research through surveys, interviews, and field observation</span>
               </li>
-              <li className="flex items-start gap-2">
-                <span className="text-accent" aria-hidden>✓</span> User research, surveys, interviews and usability testing
+              <li className="flex items-start gap-2.5">
+                <CheckIcon className="mt-0.5 size-4 shrink-0 text-accent-text" />
+                <span>Clear user flows, wireframes, and interactive Figma prototypes</span>
               </li>
-              <li className="flex items-start gap-2">
-                <span className="text-accent" aria-hidden>✓</span> Wireframing and prototyping in Figma
+              <li className="flex items-start gap-2.5">
+                <CheckIcon className="mt-0.5 size-4 shrink-0 text-accent-text" />
+                <span>Usability testing to catch hierarchy and navigation friction early</span>
               </li>
-              <li className="flex items-start gap-2">
-                <span className="text-accent" aria-hidden>✓</span> Open to remote and in-office UI/UX internships
+              <li className="flex items-start gap-2.5">
+                <CheckIcon className="mt-0.5 size-4 shrink-0 text-accent-text" />
+                <span>Focused on mobile utility apps for everyday local services</span>
               </li>
             </ul>
           </div>

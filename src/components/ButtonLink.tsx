@@ -1,5 +1,6 @@
 import type { ButtonHTMLAttributes, PointerEvent, ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import { ArrowUpRightIcon } from './Icons'
 
 export type ButtonVariant = 'primary' | 'secondary' | 'specular'
 
@@ -83,8 +84,8 @@ export function ButtonLink({
     <>
       {children}
       {showArrow && (
-        <span aria-hidden className="btn-arrow text-xs">
-          ↗
+        <span aria-hidden className="btn-arrow inline-flex items-center">
+          <ArrowUpRightIcon className="size-3.5" />
         </span>
       )}
     </>

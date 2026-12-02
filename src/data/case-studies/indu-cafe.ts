@@ -168,11 +168,11 @@ export const induCafe: CaseStudyData = {
     },
     {
       id: 'final-ui',
-      title: 'Final UI',
+      title: 'Final UI & design decisions',
       blocks: [
         {
           type: 'p',
-          text: 'High-fidelity staff app interface featuring daily overview stats, live kitchen order management, in-stock menu variants, stock replenishment, and business reporting with gold-accented dark UI.',
+          text: 'The high-fidelity staff screens unify daily order queues, menu stock toggles, and billing reports in one interface. Key decisions: surfacing incoming orders and quick actions directly on the Chef Dashboard to reduce counter bottlenecks during peak breaks, and giving staff one-tap item availability switches so out-of-stock dishes update immediately.',
         },
         {
           type: 'screens',

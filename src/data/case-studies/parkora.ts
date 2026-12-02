@@ -188,11 +188,11 @@ export const parkora: CaseStudyData = {
     },
     {
       id: 'final-ui',
-      title: 'Final UI',
+      title: 'Final UI & design decisions',
       blocks: [
         {
           type: 'p',
-          text: 'High-fidelity mobile UI designed for rapid parking spot discovery, live navigation, advance slot reservation, and real-time receipt tracking in Ahmedabad.',
+          text: 'High-fidelity mobile screens designed for quick parking discovery in Ahmedabad. Key decisions: showing live slot availability, distance, and hourly price upfront on the list cards, surfacing safety details (guard/CCTV info) before booking, and keeping vehicle selection and digital payment in one confirmation flow.',
         },
         {
           type: 'screens',
@@ -206,12 +206,12 @@ export const parkora: CaseStudyData = {
             { src: '/projects/parkora/final-history.png', alt: 'Parking booking history and receipts' },
           ],
           captions: [
-            'Nearby Parking List',
-            'Spot & Safety Details',
-            'Reservation & Pricing',
-            'User Profile',
-            'Profile Management',
-            'Booking History',
+            'Nearby Parking — Distance, price & slot count at a glance',
+            'Spot Details — Hours, guard/safety info & navigation',
+            'Booking — Vehicle type, time slot & upfront pricing',
+            'User Profile — Saved vehicles and quick settings',
+            'Edit Profile — Manage vehicle numbers for faster checkout',
+            'History — Past bookings and digital receipts',
           ],
         },
         {

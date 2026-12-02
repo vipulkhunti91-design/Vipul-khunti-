@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Block, Shot } from '../data/projects'
+import { ArrowRightIcon } from './Icons'
 import { ShotImg } from './Shot'
 
 // Renders a case-study section's content blocks. Keeping this generic lets each project
@@ -73,8 +74,8 @@ function StatCard({ stat }: { stat: { value: string; label: string } }) {
   }, [stat.value])
 
   return (
-    <div ref={cardRef} className="group rounded-xl border border-line bg-surface p-5 shadow-sm transition-all duration-300 hover:border-accent/50 hover:-translate-y-1 hover:shadow-lg hover:shadow-[0_8px_20px_rgba(244,215,119,0.1)]">
-      <p aria-label={stat.value} className="font-serif text-3xl font-normal text-fg group-hover:text-accent transition-colors">
+    <div ref={cardRef} className="border-glow rounded-xl border border-line bg-surface p-5">
+      <p aria-label={stat.value} className="font-serif text-3xl font-normal text-fg">
         {displayValue}
       </p>
       <p className="mt-1 text-xs text-muted leading-relaxed">{stat.label}</p>
@@ -106,7 +107,7 @@ function BlockView({ block }: { block: Block }) {
 
     case 'quote':
       return (
-        <div className="rounded-2xl border border-line bg-surface p-6 md:p-8 shadow-sm">
+        <div className="border-glow rounded-2xl border border-line bg-surface p-6 md:p-8 shadow-sm">
           {block.label && <span className="text-xs uppercase font-semibold tracking-wider text-muted">{block.label}</span>}
           <p className="mt-2 font-serif text-xl md:text-2xl font-normal text-fg italic leading-snug">&ldquo;{block.text}&rdquo;</p>
         </div>
@@ -146,7 +147,7 @@ function BlockView({ block }: { block: Block }) {
           {block.title && <h3 className="text-sm font-semibold uppercase tracking-wider text-fg/80 mb-3">{block.title}</h3>}
           <div className={`grid gap-4 ${block.cols === 3 ? 'sm:grid-cols-2 lg:grid-cols-3' : 'sm:grid-cols-2'}`}>
             {block.items.map((c, i) => (
-              <div key={i} className="rounded-xl border border-line bg-surface p-5 shadow-sm transition-all duration-300 hover:border-accent/40 hover:-translate-y-0.5 hover:shadow-md">
+              <div key={i} className="border-glow rounded-xl border border-line bg-surface p-5">
                 <p className="text-sm font-semibold text-fg">{c.title}</p>
                 <p className="mt-2 text-sm text-fg/80 leading-relaxed">{c.text}</p>
               </div>
@@ -162,12 +163,12 @@ function BlockView({ block }: { block: Block }) {
           <ol className="flex flex-wrap gap-3">
             {block.items.map((step, i) => (
               <li key={i} className="flex items-center gap-3">
-                <div className="rounded-full border border-line bg-surface px-4 py-2 text-sm shadow-sm transition-all duration-200 hover:border-accent/40 hover:scale-105 cursor-default">
+                <div className="border-glow rounded-full border border-line bg-surface px-4 py-2 text-sm">
                   <span className="mr-1.5 text-accent-text font-bold">{String(i + 1).padStart(2, '0')}</span>
                   <span className="font-medium text-fg">{step.title}</span>
                   {step.text && <span className="ml-1.5 text-muted">— {step.text}</span>}
                 </div>
-                {i < block.items.length - 1 && <span aria-hidden className="text-muted/60">→</span>}
+                {i < block.items.length - 1 && <ArrowRightIcon className="size-3.5 shrink-0 text-muted" />}
               </li>
             ))}
           </ol>
@@ -176,7 +177,7 @@ function BlockView({ block }: { block: Block }) {
 
     case 'persona':
       return (
-        <div className="rounded-xl border border-line bg-surface p-6 shadow-sm">
+        <div className="border-glow rounded-xl border border-line bg-surface p-6 shadow-sm">
           <div className="flex items-baseline justify-between gap-2 flex-wrap">
             <p className="font-serif text-xl font-normal text-fg">{block.name}</p>
             <p className="text-xs uppercase tracking-wider text-muted font-medium">{block.role}</p>
@@ -250,9 +251,10 @@ function BlockView({ block }: { block: Block }) {
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-control px-5 text-sm font-medium text-fg hover:border-fg transition-colors"
+                className="border-glow inline-flex min-h-11 items-center gap-1.5 rounded-full border border-control px-5 text-sm font-medium text-fg hover:border-fg transition-colors"
               >
-                {link.label} <span aria-hidden>→</span>
+                <span>{link.label}</span>
+                <ArrowRightIcon className="size-3.5 shrink-0" />
               </a>
             </li>
           ))}

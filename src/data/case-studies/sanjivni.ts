@@ -138,6 +138,32 @@ export const sanjivni: CaseStudyData = {
         },
       ],
     },
+    {
+      id: 'wireframes',
+      title: 'Low-fidelity wireframes',
+      blocks: [
+        {
+          type: 'p',
+          text: 'Key design decisions focused on low-bandwidth and low-literacy accessibility: OTP-only onboarding without passwords, voice search alongside prescription upload on Home, distance and open/closed filters for nearby pharmacies, and step-by-step OTP delivery verification.',
+        },
+        {
+          type: 'screens',
+          label: 'Black and white wireframes',
+          items: [
+            { src: '/projects/sanjivni/login.png', alt: 'Black and white wireframe: login and sign up' },
+            { src: '/projects/sanjivni/home.png', alt: 'Black and white wireframe: home with search, voice input and prescription upload' },
+            { src: '/projects/sanjivni/stores.png', alt: 'Black and white wireframe: nearby medical stores with distance and status filters' },
+            { src: '/projects/sanjivni/delivery.png', alt: 'Black and white wireframe: medicine delivery tracking and OTP confirmation' },
+          ],
+          captions: [
+            'OTP Sign-Up — Reduces onboarding friction for rural users',
+            'Home — Voice search and prescription upload upfront',
+            'Nearby Stores — Distance filter, open status & direct call',
+            'Delivery — PIN code check, step updates & OTP handoff',
+          ],
+        },
+      ],
+    },
 
   ],
 }
